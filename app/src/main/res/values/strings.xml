@@ -1,0 +1,4 @@
+<resources><string name="model_prompt">Pilih model TFLite</string><string name="dataset_prompt">Pilih dataset</string><string name="choose_mode">Pilih mode</string><string name="choose_source">Pilih sumber sinyal ECG untuk evaluasi.</string>
+<string name="mode_batch">Batch</string><string name="mode_stream">Stream</string>
+<string name="batch_description">Uji rekaman berlabel dari dataset</string><string name="stream_description">Pantau ECG dari Polar H10</string>
+</resources>

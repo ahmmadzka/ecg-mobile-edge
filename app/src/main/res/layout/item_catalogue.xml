@@ -1,0 +1,9 @@
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" style="@style/Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
+            <TextView android:id="@+id/itemTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/text" android:textSize="16sp" android:textStyle="bold"/>
+            <TextView android:id="@+id/details" style="@style/Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp"/>
+        </LinearLayout>
+        <ImageButton android:id="@+id/delete" android:layout_width="48dp" android:layout_height="48dp" android:contentDescription="Hapus" android:background="?attr/selectableItemBackgroundBorderless" android:src="@drawable/ic_bin" app:tint="@color/error" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

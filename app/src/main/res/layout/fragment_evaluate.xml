@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LinearLayout android:orientation="vertical" xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent"><androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="48dp" android:gravity="center_vertical">
+      <ImageButton android:id="@+id/back" android:layout_width="48dp" android:layout_height="48dp" android:layout_marginStart="-12dp" android:contentDescription="Kembali" android:src="@drawable/ic_back" android:background="?attr/selectableItemBackgroundBorderless"/>
+      <TextView style="@style/Title" android:textSize="20sp" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:id="@+id/pageTitle" android:text="Mode Batch"/>
+      <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/laguna_ready" android:textColor="@color/accent" android:textStyle="bold" android:paddingHorizontal="9dp" android:paddingVertical="5dp" android:textSize="12sp" android:text="Persiapan"/>
+    </LinearLayout>
+    <TextView android:visibility="gone" style="@style/Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/pageSubtitle" android:text="Evaluasi dataset berlabel." android:layout_marginTop="8dp" />
+    <TextView android:visibility="gone" android:id="@+id/preparationStep" style="@style/Section" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="1 · Pilih dataset" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:padding="10dp" android:background="@drawable/laguna_panel" android:gravity="center_vertical">
+     <ImageView android:layout_width="38dp" android:layout_height="44dp" android:background="@drawable/laguna_ready" android:scaleType="center" android:src="@drawable/ic_phone" app:tint="@color/accent" android:layout_marginEnd="10dp"/>
+     <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
+      <TextView android:id="@+id/deviceTitle" style="@style/Section" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+      <TextView android:id="@+id/deviceSummary" android:textSize="12sp" android:layout_marginTop="4dp" style="@style/Body" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+     </LinearLayout>
+     <com.google.android.material.button.MaterialButton android:id="@+id/hardwareDetails" android:stateListAnimator="@null" android:elevation="0dp" app:backgroundTint="@android:color/transparent" android:paddingHorizontal="4dp" android:textColor="@color/muted" app:icon="@drawable/ic_more" app:iconGravity="textEnd" app:iconTint="@color/muted" app:iconSize="14dp" style="@style/SecondaryButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Detail perangkat" android:textSize="12sp"/>
+    </LinearLayout>
+    <com.google.android.material.card.MaterialCardView style="@style/Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp">
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+        <LinearLayout android:id="@+id/modelBlock" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/laguna_field" android:paddingHorizontal="14dp" android:paddingVertical="11dp" android:layout_marginTop="0dp">
+          <TextView style="@style/Body" android:textSize="12sp" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Model"/>
+          <id.ac.ecg.mobileedge.ui.BlurSpinner android:id="@+id/modelSelect" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@null" android:spinnerMode="dialog" android:prompt="@string/model_prompt"/>
+          <TextView android:id="@+id/modelDetails" style="@style/Body" android:textSize="12sp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/datasetBlock" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/laguna_field" android:paddingHorizontal="14dp" android:paddingVertical="11dp" android:layout_marginTop="9dp">
+          <TextView style="@style/Body" android:textSize="12sp" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Dataset"/>
+          <id.ac.ecg.mobileedge.ui.BlurSpinner android:id="@+id/datasetSelect" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@null" android:spinnerMode="dialog" android:prompt="@string/dataset_prompt"/>
+          <TextView android:id="@+id/datasetDetails" style="@style/Body" android:textSize="12sp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/streamBlock" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginTop="8dp">
+          <TextView style="@style/Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Sumber ECG" />
+          <com.google.android.material.button.MaterialButton android:id="@+id/pairPolar" style="@style/SecondaryButton" app:backgroundTint="@color/stream" android:textColor="@color/bg" android:layout_marginTop="8dp" android:layout_width="match_parent" android:layout_height="48dp" android:text="Pairing Polar H10" />
+          <TextView android:id="@+id/sensorState" style="@style/Body" android:layout_marginTop="8dp" android:layout_width="match_parent" android:layout_height="wrap_content" />
+          <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content" app:boxCornerRadiusTopStart="16dp" app:boxCornerRadiusTopEnd="16dp" app:boxCornerRadiusBottomStart="16dp" app:boxCornerRadiusBottomEnd="16dp" android:hint="Kondisi sesi" android:layout_marginTop="8dp" style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/streamCondition" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textCapSentences" android:singleLine="true" android:maxLength="100" />
+          </com.google.android.material.textfield.TextInputLayout>
+          <com.google.android.material.button.MaterialButton android:id="@+id/streamProtocol" style="@style/SecondaryButton" android:layout_width="match_parent" android:layout_height="48dp" android:text="Detail protokol" />
+        </LinearLayout>
+        <TextView android:id="@+id/compatibility" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/laguna_ready" android:layout_marginTop="12dp" android:padding="10dp" android:drawablePadding="8dp" android:gravity="center_vertical" android:textSize="12sp" android:textStyle="bold" android:accessibilityLiveRegion="polite" />
+      </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+    <com.google.android.material.card.MaterialCardView android:id="@+id/configurationCard" style="@style/Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp">
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+        <TextView style="@style/CardHeading" android:layout_width="match_parent" android:layout_height="wrap_content" android:drawableStart="@drawable/ic_tune" android:drawablePadding="9dp" android:gravity="center_vertical" android:layout_marginBottom="7dp" android:text="Konfigurasi" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+        <TextView style="@style/Body" android:layout_width="94dp" android:textStyle="bold" android:textColor="@color/text" android:layout_height="wrap_content" android:text="Backend" />
+        <com.google.android.material.chip.ChipGroup android:id="@+id/delegateGroup" android:layout_marginTop="2dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="4dp" android:background="@drawable/laguna_pill" app:chipSpacingHorizontal="0dp" app:chipSpacingVertical="8dp" app:singleSelection="true" app:selectionRequired="true">
+          <com.google.android.material.chip.Chip android:id="@+id/cpu" style="@style/ChoiceChip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="CPU" android:checked="true" />
+          <com.google.android.material.chip.Chip android:id="@+id/nnapi" style="@style/ChoiceChip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="NNAPI" />
+        </com.google.android.material.chip.ChipGroup>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/cpuThreadSettings" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+          <TextView android:id="@+id/threadLabel" style="@style/Body" android:layout_width="94dp" android:textStyle="bold" android:textColor="@color/text" android:layout_height="wrap_content" android:text="Thread CPU" />
+          <com.google.android.material.chip.ChipGroup android:id="@+id/threadGroup" android:layout_marginTop="2dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="4dp" android:background="@drawable/laguna_pill" app:chipSpacingHorizontal="0dp" app:chipSpacingVertical="8dp" app:singleSelection="true" app:selectionRequired="true" />
+        </LinearLayout>
+        <TextView android:id="@+id/backendNote" android:textSize="12sp" android:layout_marginTop="6dp" style="@style/Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="" />
+      </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+    
+  </LinearLayout>
+</androidx.core.widget.NestedScrollView><com.google.android.material.button.MaterialButton android:id="@+id/start" app:icon="@drawable/ic_play" app:iconTint="@color/on_accent" app:iconGravity="textStart" android:layout_width="match_parent" android:layout_height="48dp" android:text="Mulai evaluasi" android:layout_marginTop="8dp"  android:layout_marginHorizontal="16dp" android:layout_marginBottom="10dp"/></LinearLayout>

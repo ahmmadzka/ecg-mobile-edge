@@ -1,0 +1,87 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingHorizontal="16dp" android:paddingTop="10dp">
+  <LinearLayout android:id="@+id/titleBar" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginStart="-12dp">
+    <ImageButton android:id="@+id/history" android:layout_width="48dp" android:layout_height="48dp" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="Riwayat" android:src="@drawable/ic_back"/>
+    <TextView android:id="@+id/resultTitle" android:layout_width="0dp" android:layout_height="wrap_content" android:text="Detail hasil" android:textSize="20sp" android:textColor="@color/text" android:layout_weight="1" android:textStyle="bold"/>
+    <ImageButton android:id="@+id/compareResults" android:layout_width="48dp" android:layout_height="48dp" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="Komparasi" android:src="@drawable/ic_compare"/>
+    <TextView android:id="@+id/modeBadge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Batch" android:textSize="12sp" android:textColor="@color/accent" android:background="@drawable/laguna_ready" android:paddingVertical="5dp" android:paddingHorizontal="9dp" android:textStyle="bold"/>
+  </LinearLayout>
+  <androidx.core.widget.NestedScrollView android:id="@+id/contentScroll" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+  <LinearLayout android:id="@+id/resultBody" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingBottom="8dp">
+    <TextView android:id="@+id/modelHeading" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="" android:textSize="18sp" android:textColor="@color/text" android:textStyle="bold" android:layout_marginTop="8dp"/>
+    <TextView android:id="@+id/runInfo" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="" android:textSize="13sp" android:textColor="@color/muted" android:textIsSelectable="true" android:layout_marginTop="4dp"/>
+    <LinearLayout android:id="@+id/tabs" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:background="@drawable/laguna_pill" android:padding="4dp" android:layout_marginTop="12dp">
+<TextView android:id="@+id/summaryTab" android:layout_width="0dp" android:layout_height="38dp" android:text="Klasifikasi" android:textSize="13sp" android:textColor="@color/text" android:layout_weight="1" android:gravity="center"/>
+<TextView android:id="@+id/perfTab" android:layout_width="0dp" android:layout_height="38dp" android:text="Performa" android:textSize="13sp" android:textColor="@color/text" android:layout_weight="1" android:gravity="center"/>
+<TextView android:id="@+id/recordsTab" android:layout_width="0dp" android:layout_height="38dp" android:text="Prediksi" android:textSize="13sp" android:textColor="@color/text" android:layout_weight="1" android:gravity="center"/>
+    </LinearLayout>
+    <LinearLayout android:id="@+id/summaryPanel" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" >
+      <LinearLayout android:id="@+id/scoreBoard" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="18dp" android:paddingVertical="17dp" android:layout_marginTop="10dp">
+        <LinearLayout android:id="@+id/classificationScores" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" >
+          <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:orientation="vertical" android:layout_height="wrap_content">
+            <TextView android:id="@+id/accuracyLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Accuracy" android:textSize="13sp" android:textColor="@android:color/white" />
+            <TextView android:id="@+id/accuracy" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="" android:textSize="22sp" android:textColor="@color/trace" android:textStyle="bold" android:layout_marginTop="2dp"/>
+          </LinearLayout>
+          <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:orientation="vertical" android:layout_height="wrap_content">
+            <TextView android:id="@+id/f1Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Macro-F1" android:textSize="13sp" android:textColor="@android:color/white" />
+            <TextView android:id="@+id/f1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="" android:textSize="22sp" android:textColor="@color/trace" android:textStyle="bold" android:layout_marginTop="2dp"/>
+          </LinearLayout>
+        </LinearLayout>
+        <GridLayout android:id="@+id/macroGrid" android:layout_width="match_parent" android:layout_height="wrap_content" android:columnCount="2"/>
+      </LinearLayout>
+      <LinearLayout android:id="@+id/classes" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/laguna_panel" android:layout_marginTop="10dp" android:paddingHorizontal="16dp" android:paddingVertical="12dp">
+        <LinearLayout android:id="@+id/classRow" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" >
+          <TextView android:id="@+id/classificationTitle" android:layout_width="0dp" android:layout_height="wrap_content" android:text="Hasil per kelas" android:textSize="15sp" android:textColor="@color/text" android:layout_weight="1" android:textStyle="bold"/>
+          <TextView android:id="@+id/classificationDetail" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="" android:textSize="12sp" android:textColor="@color/muted" />
+        </LinearLayout>
+        <com.google.android.material.button.MaterialButton android:id="@+id/toggleWindows" style="@style/SecondaryButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Prediksi per jendela" android:visibility="gone"/>
+        <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:fillViewport="true">
+          <TableLayout android:id="@+id/perClassTable" android:layout_width="wrap_content" android:layout_height="wrap_content" android:stretchColumns="*"/>
+        </HorizontalScrollView>
+      </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:id="@+id/performancePanel" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/laguna_panel" android:layout_marginTop="10dp" android:paddingHorizontal="16dp" android:paddingVertical="14dp" android:visibility="gone">
+      <TextView android:id="@+id/perfTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Ringkasan performa" android:textSize="16sp" android:textColor="@color/text" android:textStyle="bold"/>
+      <GridLayout android:id="@+id/performanceGrid" android:layout_width="match_parent" android:layout_height="wrap_content" android:columnCount="2"/>
+    </LinearLayout>
+    <LinearLayout android:id="@+id/disclosures" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/laguna_panel" android:layout_marginTop="10dp" android:paddingHorizontal="16dp">
+      <LinearLayout android:id="@+id/confusionCard" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" >
+        <TextView android:id="@+id/toggleConfusion" android:layout_width="match_parent" android:layout_height="48dp" android:text="Confusion Matrix" android:textSize="14sp" android:textColor="@color/text" android:textStyle="bold" android:gravity="center_vertical" android:drawableEnd="@drawable/ic_down" android:background="?attr/selectableItemBackground"/>
+        <LinearLayout android:id="@+id/matrixBody" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+          <TextView android:id="@+id/classificationHint" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Baris aktual · kolom prediksi" android:textSize="12sp" android:textColor="@color/muted" />
+          <TableLayout android:id="@+id/confusionTable" android:layout_width="match_parent" android:layout_height="wrap_content" android:stretchColumns="*"/>
+        </LinearLayout>
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/border"/>
+      </LinearLayout>
+      <TextView android:id="@+id/togglePerformance" android:layout_width="match_parent" android:layout_height="48dp" android:text="Detail teknis" android:textSize="14sp" android:textColor="@color/text" android:textStyle="bold" android:gravity="center_vertical" android:drawableEnd="@drawable/ic_down" android:background="?attr/selectableItemBackground"/>
+        <LinearLayout android:id="@+id/performanceDetails" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+          <GridLayout android:id="@+id/advancedGrid" android:layout_width="match_parent" android:layout_height="wrap_content" android:columnCount="2" android:layout_marginTop="12dp" />
+          <TextView android:id="@+id/performanceNote" style="@style/Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" />
+          <id.ac.ecg.mobileedge.ui.MeasurementChartView android:id="@+id/latencyChart" android:layout_width="match_parent" android:layout_height="145dp" android:layout_marginTop="10dp" />
+          <id.ac.ecg.mobileedge.ui.MeasurementChartView android:id="@+id/cpuChart" android:layout_width="match_parent" android:layout_height="130dp" />
+          <id.ac.ecg.mobileedge.ui.MeasurementChartView android:id="@+id/ramChart" android:layout_width="match_parent" android:layout_height="130dp" />
+          <com.google.android.material.card.MaterialCardView style="@style/Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+              <TextView style="@style/Section" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Perangkat" />
+              <TextView android:id="@+id/hardwareInfo" style="@style/Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:textIsSelectable="true" />
+            </LinearLayout>
+          </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+
+    </LinearLayout>
+    <LinearLayout android:id="@+id/predictionsPanel" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+    <TextView style="@style/Section" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Prediksi per rekaman" android:layout_marginTop="24dp" android:id="@+id/predictionTitle" />
+    <EditText android:id="@+id/predictionSearch" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="10dp" android:background="@drawable/selection_background" android:hint="Cari ID atau kelas…" android:textColor="@color/text" android:textColorHint="@color/muted" android:textSize="14sp" android:inputType="text" android:singleLine="true" />
+    <com.google.android.material.checkbox.MaterialCheckBox android:id="@+id/errorsOnly" android:layout_width="match_parent" android:layout_height="48dp" android:text="Hanya prediksi yang berbeda" android:textColor="@color/text" app:buttonTint="@color/accent" />
+    <TextView android:id="@+id/predictionCount" style="@style/Body" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/predictions" android:layout_width="match_parent" android:layout_height="360dp" android:layout_marginTop="10dp" android:nestedScrollingEnabled="true" android:layout_marginBottom="16dp" />
+
+    </LinearLayout>
+  </LinearLayout>
+  </androidx.core.widget.NestedScrollView>
+  <TextView android:id="@+id/exportStatus" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="" android:textSize="13sp" android:textColor="@color/muted" android:accessibilityLiveRegion="polite"/>
+  <LinearLayout android:id="@+id/exportOptions" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <com.google.android.material.button.MaterialButton android:id="@+id/export" style="@style/SecondaryButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="JSON dan CSV" android:layout_marginEnd="8dp"/>
+    <com.google.android.material.button.MaterialButton android:id="@+id/exportArchive" style="@style/SecondaryButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Arsip ZIP"/>
+  </LinearLayout>
+  <com.google.android.material.button.MaterialButton android:id="@+id/exportAction" android:layout_width="match_parent" android:layout_height="48dp" android:text="Ekspor" app:icon="@drawable/ic_download" app:iconGravity="textStart" app:iconTint="@color/on_accent" android:layout_marginBottom="10dp" android:layout_marginTop="6dp"/>
+</LinearLayout>

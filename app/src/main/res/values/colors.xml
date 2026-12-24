@@ -1,0 +1,20 @@
+<resources>
+<color name="bg">#EAF2F3</color>
+<color name="card">#FFFFFF</color>
+<color name="card_alt">#F0F6F6</color>
+<color name="accent">#075D5E</color>
+<color name="on_accent">#FFFFFF</color>
+<color name="blue">#036677</color>
+<color name="batch">#006761</color>
+<color name="stream">#08604F</color>
+<color name="popup">#075D5E</color>
+<color name="yellow">#895000</color>
+<color name="text">#102F39</color>
+<color name="muted">#4B6570</color>
+<color name="border">#D5E4E6</color>
+<color name="error">#A22934</color>
+<color name="tint">#D8F2EE</color>
+<color name="gold">#965900</color>
+<color name="hero">#09464E</color>
+<color name="trace">#88F1D7</color>
+<bool name="light_bars">true</bool><color name="stream_pad">#FAECCD</color></resources>
