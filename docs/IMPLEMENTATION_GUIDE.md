@@ -222,7 +222,7 @@ profilE35, backend, thread dan batas perangkat. `UiState` menyajikan kebijakan i
 `EvaluationViewModel.normalizeConfiguration` menerapkannya saat model/mode/katalog
 berubah. `configure/start` menolak konfigurasi tidak valid sebelum sesi dibuat.
 `PreparationFragment` memakai daftar yang sama untuk kontrol dan statusMulai.
-`D23BatchEvaluator` memeriksa kebijakan kembali sebelum memuat interpreter.
+`LabeledBatchEvaluator` memeriksa kebijakan kembali sebelum memuat interpreter.
 
 Untuk laporan Bab5: jelaskan alur kemampuanprofil → pilihanUI → validasiViewModel
 → validasievaluator. Inferensi/window/normalisasi tidak diubah. Bukti regresi

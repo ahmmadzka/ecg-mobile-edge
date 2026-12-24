@@ -55,12 +55,14 @@ Folder `models/` berisi 20 paket yang siap diimpor: empat arsitektur, masing-mas
 
 | Arsitektur | Berkas |
 |---|---|
-| ResNet18-1D | `d23_phone1124_resnet_s20261211.zip` dan `d23_final1130_resnet_s*.zip` |
-| MobileNetV2-1D α0,35 | `d23_phone1124_mobile_s20261211.zip` dan `d23_local1122_mobilenet_width035_s*.zip` |
-| LSTM 2×256 dengan average dan max pooling | `d23_phone1124_lstm_concat_s20261211.zip` dan `d23_final1130_lstm_s*.zip` |
-| GRU 2×208 | `d23_gru_gru_2x208_frame8_s20261211.zip` dan `d23_final1130_gru_s*.zip` |
+| ResNet18-1D | `resnet18_seed*.zip` |
+| MobileNetV2-1D α0,35 | `mobilenetv2_seed*.zip` |
+| LSTM 2×256 dengan average dan max pooling | `lstm_seed*.zip` |
+| GRU 2×208 | `gru_seed*.zip` |
 
 Semua paket dapat dipakai pada Batch. Stream hanya menerima empat paket seed 20261211. [models/DAFTAR_MODEL.csv](models/DAFTAR_MODEL.csv) mencatat arsitektur, seed, dan SHA-256 setiap berkas `.tflite`.
+
+Nama ZIP boleh diganti, tetapi jangan mengubah `model_id` atau `dataset_id` di metadata di dalamnya. Aplikasi memakai ID itu untuk mengenali model Stream dan mencocokkan hasil evaluasi yang sudah tersimpan.
 
 ## Dataset uji
 
@@ -68,8 +70,8 @@ Folder `datasets/` berisi dua dataset uji untuk mode Batch. Sinyalnya Lead I, 10
 
 | Berkas | Asal | Normal | LBBB | RBBB | Rekaman |
 |---|---|---|---|---|---|
-| `d23_local1122_ptbxl.zip` | PTB-XL fold 10, uji internal | 670 | 54 | 54 | 778 |
-| `d23_local1122_sph.zip` | SPH, uji eksternal | 13.793 | 83 | 699 | 14.575 |
+| `ptbxl_uji_internal.zip` | PTB-XL fold 10, uji internal | 670 | 54 | 54 | 778 |
+| `sph_uji_eksternal.zip` | SPH, uji eksternal | 13.793 | 83 | 699 | 14.575 |
 
 Sumber data:
 
